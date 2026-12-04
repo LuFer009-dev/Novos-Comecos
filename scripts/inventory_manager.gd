@@ -1,28 +1,42 @@
 extends Node
 
-## Gerenciador Central de Inventário e Equipamentos.
+## Gerenciador Central de Inventário, Armaduras, Baú e Crafting.
 ## Slots 0 a 5: Barra de ferramentas rápida (Hotbar).
 ## Slots 6 a 26: Mochila expandida (totalizando 27 slots de inventário, RF012).
 ## Slots 27 a 30: Equipamentos de Armadura (Capacete, Peitoral, Calças, Botas).
+## Slots 31 a 42: Baú da Fazenda (12 slots extras).
 
 signal inventario_atualizado()
 signal slot_ativo_alterado(novo_indice: int)
 signal defesa_alterada(total_defesa: int)
+signal mesa_trabalho_estado_alterado(ativa: bool)
 
 const SLOTS_HOTBAR: int = 6
 const SLOTS_INVENTARIO: int = 27 # 0 a 26
-const TOTAL_SLOTS: int = 31      # 27 inventário + 4 armaduras
-
 const SLOT_CAPACETE: int = 27
 const SLOT_PEITORAL: int = 28
 const SLOT_CALCA: int = 29
 const SLOT_BOTAS: int = 30
+const BAU_INICIO: int = 31
+const SLOTS_BAU: int = 12        # 31 a 42
+const TOTAL_SLOTS: int = 43
+
+const SAVE_FILE_PATH: String = "user://save_game.json"
 
 var slots: Array = []
 var slot_ativo: int = 0:
 	set(valor):
 		slot_ativo = clampi(valor, 0, SLOTS_HOTBAR - 1)
 		slot_ativo_alterado.emit(slot_ativo)
+
+var esta_na_mesa_trabalho: bool = false:
+	set(valor):
+		if esta_na_mesa_trabalho != valor:
+			esta_na_mesa_trabalho = valor
+			mesa_trabalho_estado_alterado.emit(esta_na_mesa_trabalho)
+
+var posicao_salva_jogador: Vector2 = Vector2.ZERO
+var tem_posicao_salva: bool = false
 
 # Banco de dados de itens
 var itens_db: Dictionary = {
@@ -36,50 +50,105 @@ var itens_db: Dictionary = {
 	"machado_madeira": {
 		"nome": "Machado de Madeira",
 		"tipo": "machado",
-		"icone": "res://assets/sprites/itens/Ferramentas/Aplicaveis/MachadoMadeirat-0001.png",
-		"descricao": "Usado para cortar árvores e obter madeira. Clique na árvore para cortar!",
+		"icone": "res://assets/sprites/itens/Ferramentas/machadoMadeira-0001.png",
+		"descricao": "Usado para cortar árvores e obter toras de madeira.",
 		"acumulavel": false
 	},
 	"picareta_madeira": {
 		"nome": "Picareta de Madeira",
 		"tipo": "picareta",
-		"icone": "res://assets/sprites/itens/Ferramentas/Aplicaveis/PicaretaMadeira-0001.png",
-		"descricao": "Usada para minerar pedras e minérios.",
+		"icone": "res://assets/sprites/itens/Ferramentas/picaretaMadeira-0001.png",
+		"descricao": "Usada para minerar pedras, agregados de ferro e ouro.",
+		"acumulavel": false
+	},
+	"espada_madeira": {
+		"nome": "Espada de Madeira",
+		"tipo": "arma",
+		"dano": 12,
+		"alcance": 48.0,
+		"icone": "res://assets/sprites/itens/Ferramentas/espadaMadeira-0001.png",
+		"descricao": "Espada leve de treinamento feita à mão na Mesa de Trabalho.",
+		"acumulavel": false
+	},
+	"lanca_madeira": {
+		"nome": "Lança de Madeira",
+		"tipo": "arma",
+		"dano": 15,
+		"alcance": 74.0,
+		"icone": "res://assets/sprites/itens/Ferramentas/lancaMadeira-0001.png",
+		"descricao": "Arma de haste longa com maior alcance de ataque.",
 		"acumulavel": false
 	},
 	"espada_prata": {
 		"nome": "Espada de Prata",
 		"tipo": "arma",
+		"dano": 25,
+		"alcance": 52.0,
 		"icone": "res://assets/sprites/itens/Armas/Espadas/EspadaPrataSimples-0001.png",
-		"descricao": "Arma branca para combater criaturas corrompidas.",
+		"descricao": "Arma branca afiada forjada com lingotes de ferro.",
 		"acumulavel": false
 	},
 	"pao": {
 		"nome": "Pão Careca",
 		"tipo": "comida",
 		"icone": "res://assets/sprites/itens/Comidas/Pratos/pao-careca-0001.png",
-		"descricao": "Pão tradicional, macio e nutritivo.",
+		"descricao": "Pão tradicional, macio e nutritivo. Restaura 20 de vida.",
 		"acumulavel": true
 	},
 	"bulling": {
 		"nome": "Regador (Bulling)",
 		"tipo": "ferramenta",
 		"icone": "res://assets/sprites/itens/Ferramentas/Aplicaveis/bulling-0001.png",
-		"descricao": "Usado para regar as plantações da fazenda.",
+		"descricao": "Usado para regar plantações e acelerar mudas de árvore.",
 		"acumulavel": false
+	},
+	"tora_madeira": {
+		"nome": "Tora de Madeira",
+		"tipo": "material",
+		"icone": "res://assets/sprites/cenario/arvores/tora-0001.png",
+		"descricao": "Tora maciça de carvalho obtida ao derrubar árvores.",
+		"acumulavel": true
 	},
 	"graveto": {
 		"nome": "Graveto",
 		"tipo": "material",
 		"icone": "res://assets/sprites/itens/Itens/graveto-0001.png",
-		"descricao": "Pedaço de madeira obtido de árvores.",
+		"descricao": "Galho resistente usado para cabos de ferramentas.",
+		"acumulavel": true
+	},
+	"pedra": {
+		"nome": "Pedra",
+		"tipo": "material",
+		"icone": "res://assets/sprites/cenario/rochas/rocha-0001.png",
+		"descricao": "Rocha bruta coletada com a picareta.",
 		"acumulavel": true
 	},
 	"ferro": {
-		"nome": "Minério de Ferro",
+		"nome": "Agregado de Ferro",
 		"tipo": "material",
-		"icone": "res://assets/sprites/itens/Material/Minerios/ferro-0001.png",
-		"descricao": "Minério bruto que pode ser fundido na fornalha.",
+		"icone": "res://assets/sprites/cenario/rochas/rochaFerro-0001.png",
+		"descricao": "Minério bruto com veios de ferro. Funda para obter Lingotes de Ferro.",
+		"acumulavel": true
+	},
+	"lingote_ferro": {
+		"nome": "Lingote de Ferro",
+		"tipo": "material",
+		"icone": "res://assets/sprites/itens/Material/Minerios/LingoteFerro-0001.png",
+		"descricao": "Barra refinada de ferro usada para forjar armaduras e espadas.",
+		"acumulavel": true
+	},
+	"ouro": {
+		"nome": "Agregado de Ouro",
+		"tipo": "material",
+		"icone": "res://assets/sprites/cenario/rochas/rochaOuro-0001.png",
+		"descricao": "Minério dourado raro encontrado em rochas brilhantes.",
+		"acumulavel": true
+	},
+	"lingote_ouro": {
+		"nome": "Lingote de Ouro",
+		"tipo": "material",
+		"icone": "res://assets/sprites/itens/Material/Minerios/LingoteOuro-0001.png",
+		"descricao": "Barra preciosa de ouro puro refinado.",
 		"acumulavel": true
 	},
 	"tomate": {
@@ -99,8 +168,8 @@ var itens_db: Dictionary = {
 	"muda_carvalho": {
 		"nome": "Muda de Carvalho",
 		"tipo": "semente",
-		"icone": "res://assets/sprites/itens/muda_carvalho.png",
-		"descricao": "Uma jovem muda de carvalho. Plante na terra para crescer uma nova árvore!",
+		"icone": "res://assets/sprites/cenario/arvores/muda1Carvalho-0001.png",
+		"descricao": "Uma jovem muda de carvalho. Clique no chão para plantar uma nova árvore!",
 		"acumulavel": true
 	},
 	# Peças de Armadura
@@ -136,12 +205,26 @@ var itens_db: Dictionary = {
 		"descricao": "Botas reforçadas para os pés (+4 Defesa).",
 		"acumulavel": false
 	},
-	# Itens Criáveis / Craftáveis
+	# Itens Criáveis / Construções
 	"tabua_madeira": {
 		"nome": "Tábua de Madeira",
 		"tipo": "material",
 		"icone": "res://assets/sprites/itens/Criados/tabua_madeira.png",
-		"descricao": "Madeira processada para criar estruturas e móveis.",
+		"descricao": "Madeira serrada essencial para bancadas, ferramentas e móveis.",
+		"acumulavel": true
+	},
+	"mesa_trabalho": {
+		"nome": "Mesa de Trabalho",
+		"tipo": "construcao",
+		"icone": "res://assets/sprites/objetos/mesa_trabalho-0001.png",
+		"descricao": "Bancada de carpintaria para fabricar ferramentas e equipamentos. Clique no chão para posicionar!",
+		"acumulavel": true
+	},
+	"bau_madeira": {
+		"nome": "Baú de Madeira",
+		"tipo": "construcao",
+		"icone": "res://assets/sprites/objetos/bau-0001.png",
+		"descricao": "Baú resistente para guardar seus recursos da fazenda.",
 		"acumulavel": true
 	},
 	"tocha": {
@@ -157,13 +240,6 @@ var itens_db: Dictionary = {
 		"icone": "res://assets/sprites/itens/Criados/cerca_madeira.png",
 		"descricao": "Cerca rústica de madeira para proteger as plantações.",
 		"acumulavel": true
-	},
-	"bau_madeira": {
-		"nome": "Baú de Madeira",
-		"tipo": "construcao",
-		"icone": "res://assets/sprites/itens/Criados/bau_madeira.png",
-		"descricao": "Baú resistente para guardar itens da fazenda.",
-		"acumulavel": false
 	}
 }
 
@@ -172,15 +248,126 @@ var receitas_db: Array = [
 	{
 		"id": "tabua_madeira",
 		"nome": "Tábua de Madeira",
-		"resultado": {"id": "tabua_madeira", "quantidade": 2},
+		"requer_mesa": false,
+		"resultado": {"id": "tabua_madeira", "quantidade": 4},
 		"ingredientes": [
+			{"id": "tora_madeira", "quantidade": 1}
+		],
+		"descricao": "Corta 1 Tora de Madeira em 4 tábuas lisas."
+	},
+	{
+		"id": "graveto",
+		"nome": "Graveto",
+		"requer_mesa": false,
+		"resultado": {"id": "graveto", "quantidade": 2},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 1}
+		],
+		"descricao": "Modela tábuas em 2 gravetos para cabos de ferramentas."
+	},
+	{
+		"id": "mesa_trabalho",
+		"nome": "Mesa de Trabalho",
+		"requer_mesa": false,
+		"resultado": {"id": "mesa_trabalho", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 4},
+			{"id": "tora_madeira", "quantidade": 2}
+		],
+		"descricao": "Bancada essencial para confeccionar ferramentas e armas."
+	},
+	{
+		"id": "machado_madeira",
+		"nome": "Machado de Madeira",
+		"requer_mesa": true,
+		"resultado": {"id": "machado_madeira", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 3},
 			{"id": "graveto", "quantidade": 2}
 		],
-		"descricao": "Corta gravetos brutos em 2 tábuas lisas de madeira."
+		"descricao": "Fabricado na Mesa de Trabalho para cortar árvores e obter toras."
+	},
+	{
+		"id": "picareta_madeira",
+		"nome": "Picareta de Madeira",
+		"requer_mesa": true,
+		"resultado": {"id": "picareta_madeira", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 3},
+			{"id": "graveto", "quantidade": 2}
+		],
+		"descricao": "Fabricada na Mesa de Trabalho para extrair pedras e minérios."
+	},
+	{
+		"id": "enxada_madeira",
+		"nome": "Enxada de Madeira",
+		"requer_mesa": true,
+		"resultado": {"id": "enxada_madeira", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 2},
+			{"id": "graveto", "quantidade": 2}
+		],
+		"descricao": "Fabricada na Mesa de Trabalho para arar a terra."
+	},
+	{
+		"id": "espada_madeira",
+		"nome": "Espada de Madeira",
+		"requer_mesa": true,
+		"resultado": {"id": "espada_madeira", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 2},
+			{"id": "graveto", "quantidade": 1}
+		],
+		"descricao": "Espada leve criada na Mesa de Trabalho para defesa."
+	},
+	{
+		"id": "lanca_madeira",
+		"nome": "Lança de Madeira",
+		"requer_mesa": true,
+		"resultado": {"id": "lanca_madeira", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 1},
+			{"id": "graveto", "quantidade": 3}
+		],
+		"descricao": "Lança longa de madeira criada na Mesa de Trabalho."
+	},
+	{
+		"id": "lingote_ferro",
+		"nome": "Lingote de Ferro",
+		"requer_mesa": false,
+		"resultado": {"id": "lingote_ferro", "quantidade": 1},
+		"ingredientes": [
+			{"id": "ferro", "quantidade": 2},
+			{"id": "tora_madeira", "quantidade": 1}
+		],
+		"descricao": "Refina 2 Agregados de Ferro usando madeira como combustível."
+	},
+	{
+		"id": "lingote_ouro",
+		"nome": "Lingote de Ouro",
+		"requer_mesa": false,
+		"resultado": {"id": "lingote_ouro", "quantidade": 1},
+		"ingredientes": [
+			{"id": "ouro", "quantidade": 2},
+			{"id": "tora_madeira", "quantidade": 1}
+		],
+		"descricao": "Refina 2 Agregados de Ouro em um lingote brilhante."
+	},
+	{
+		"id": "bau_madeira",
+		"nome": "Baú de Madeira",
+		"requer_mesa": false,
+		"resultado": {"id": "bau_madeira", "quantidade": 1},
+		"ingredientes": [
+			{"id": "tabua_madeira", "quantidade": 4},
+			{"id": "pedra", "quantidade": 1}
+		],
+		"descricao": "Baú resistente para guardar itens e ferramentas."
 	},
 	{
 		"id": "cerca_madeira",
 		"nome": "Cerca de Madeira",
+		"requer_mesa": false,
 		"resultado": {"id": "cerca_madeira", "quantidade": 2},
 		"ingredientes": [
 			{"id": "tabua_madeira", "quantidade": 2}
@@ -190,86 +377,84 @@ var receitas_db: Array = [
 	{
 		"id": "tocha",
 		"nome": "Tocha",
+		"requer_mesa": false,
 		"resultado": {"id": "tocha", "quantidade": 2},
 		"ingredientes": [
 			{"id": "graveto", "quantidade": 1},
-			{"id": "ferro", "quantidade": 1}
+			{"id": "pedra", "quantidade": 1}
 		],
-		"descricao": "Produz 2 tochas duráveis com faíscas de ferro."
-	},
-	{
-		"id": "bau_madeira",
-		"nome": "Baú de Madeira",
-		"resultado": {"id": "bau_madeira", "quantidade": 1},
-		"ingredientes": [
-			{"id": "tabua_madeira", "quantidade": 4},
-			{"id": "ferro", "quantidade": 1}
-		],
-		"descricao": "Baú com reforço de ferro para armazenar colheitas e minérios."
+		"descricao": "Produz 2 tochas duráveis com faíscas de pedra."
 	},
 	{
 		"id": "espada_prata",
 		"nome": "Espada de Prata",
+		"requer_mesa": true,
 		"resultado": {"id": "espada_prata", "quantidade": 1},
 		"ingredientes": [
 			{"id": "graveto", "quantidade": 2},
-			{"id": "ferro", "quantidade": 3}
+			{"id": "lingote_ferro", "quantidade": 2}
 		],
-		"descricao": "Forja uma espada de lâmina afiada para combate."
+		"descricao": "Forja uma espada afiada de ferro na Mesa de Trabalho."
 	},
 	{
 		"id": "capacete_ferro",
 		"nome": "Capacete de Ferro",
+		"requer_mesa": true,
 		"resultado": {"id": "capacete_ferro", "quantidade": 1},
 		"ingredientes": [
-			{"id": "ferro", "quantidade": 4}
+			{"id": "lingote_ferro", "quantidade": 3}
 		],
-		"descricao": "Elmo de ferro forjado que concede +5 de Defesa."
+		"descricao": "Elmo de ferro forjado na Mesa de Trabalho (+5 Defesa)."
 	},
 	{
 		"id": "peitoral_ferro",
 		"nome": "Peitoral de Ferro",
+		"requer_mesa": true,
 		"resultado": {"id": "peitoral_ferro", "quantidade": 1},
 		"ingredientes": [
-			{"id": "ferro", "quantidade": 8}
+			{"id": "lingote_ferro", "quantidade": 5}
 		],
-		"descricao": "Armadura pesada de placas de ferro (+12 de Defesa)."
+		"descricao": "Armadura pesada forjada na Mesa de Trabalho (+12 Defesa)."
 	},
 	{
 		"id": "calca_ferro",
 		"nome": "Calças de Ferro",
+		"requer_mesa": true,
 		"resultado": {"id": "calca_ferro", "quantidade": 1},
 		"ingredientes": [
-			{"id": "ferro", "quantidade": 6}
+			{"id": "lingote_ferro", "quantidade": 4}
 		],
-		"descricao": "Grevas de ferro reforçadas (+8 de Defesa)."
+		"descricao": "Grevas de ferro forjadas na Mesa de Trabalho (+8 Defesa)."
 	},
 	{
 		"id": "botas_ferro",
 		"nome": "Botas de Ferro",
+		"requer_mesa": true,
 		"resultado": {"id": "botas_ferro", "quantidade": 1},
 		"ingredientes": [
-			{"id": "ferro", "quantidade": 4}
+			{"id": "lingote_ferro", "quantidade": 2}
 		],
-		"descricao": "Calçado blindado de ferro (+4 de Defesa)."
+		"descricao": "Calçado reforçado forjado na Mesa de Trabalho (+4 Defesa)."
 	},
 	{
 		"id": "muda_carvalho",
 		"nome": "Muda de Carvalho",
+		"requer_mesa": false,
 		"resultado": {"id": "muda_carvalho", "quantidade": 1},
 		"ingredientes": [
-			{"id": "graveto", "quantidade": 3}
+			{"id": "graveto", "quantidade": 2}
 		],
-		"descricao": "Junta galhos e sementes para cultivar uma nova muda de árvore."
+		"descricao": "Prepara uma nova muda de carvalho para plantio."
 	},
 	{
 		"id": "pao",
 		"nome": "Pão Careca",
+		"requer_mesa": false,
 		"resultado": {"id": "pao", "quantidade": 1},
 		"ingredientes": [
 			{"id": "tomate", "quantidade": 2}
 		],
-		"descricao": "Alimento nutritivo preparado com vegetais colhidos. Cura 20 HP."
+		"descricao": "Alimento nutritivo que recupera 20 HP."
 	}
 ]
 
@@ -285,15 +470,25 @@ func inicializar_inventario() -> void:
 	adicionar_item_no_slot(0, "enxada_madeira", 1)
 	adicionar_item_no_slot(1, "machado_madeira", 1)
 	adicionar_item_no_slot(2, "picareta_madeira", 1)
-	adicionar_item_no_slot(3, "espada_prata", 1)
+	adicionar_item_no_slot(3, "espada_madeira", 1)
 	adicionar_item_no_slot(4, "pao", 3)
 	adicionar_item_no_slot(5, "bulling", 1)
 	
-	# 2. Peças de armadura na mochila para o jogador testar equipar (6 a 9)
-	adicionar_item_no_slot(6, "capacete_ferro", 1)
-	adicionar_item_no_slot(7, "peitoral_ferro", 1)
-	adicionar_item_no_slot(8, "calca_ferro", 1)
-	adicionar_item_no_slot(9, "botas_ferro", 1)
+	# 2. Itens iniciais na mochila (6 a 12)
+	adicionar_item_no_slot(6, "lanca_madeira", 1)
+	adicionar_item_no_slot(7, "capacete_ferro", 1)
+	adicionar_item_no_slot(8, "peitoral_ferro", 1)
+	adicionar_item_no_slot(9, "calca_ferro", 1)
+	adicionar_item_no_slot(10, "botas_ferro", 1)
+	adicionar_item_no_slot(11, "tora_madeira", 4)
+	adicionar_item_no_slot(12, "muda_carvalho", 2)
+	
+	# 3. Suprimentos iniciais guardados no Baú da Fazenda (31 a 42)
+	adicionar_item_no_slot(BAU_INICIO + 0, "tora_madeira", 6)
+	adicionar_item_no_slot(BAU_INICIO + 1, "pedra", 5)
+	adicionar_item_no_slot(BAU_INICIO + 2, "ferro", 4)
+	adicionar_item_no_slot(BAU_INICIO + 3, "lingote_ferro", 2)
+	adicionar_item_no_slot(BAU_INICIO + 4, "cenoura", 4)
 	
 	inventario_atualizado.emit()
 	atualizar_defesa()
@@ -334,6 +529,8 @@ func criar_dados_item(id: String, quantidade: int) -> Dictionary:
 		"nome": info["nome"],
 		"tipo": info.get("tipo", "comum"),
 		"defesa": info.get("defesa", 0),
+		"dano": info.get("dano", 0),
+		"alcance": info.get("alcance", 50.0),
 		"icone": load(info["icone"]),
 		"quantidade": quantidade,
 		"descricao": info.get("descricao", "")
@@ -352,7 +549,7 @@ func trocar_slots(origem: int, destino: int) -> void:
 	if eh_slot_equipamento(destino):
 		var tipo_permitido = obter_tipo_esperado_slot(destino)
 		if item_origem != null and item_origem.get("tipo", "") != tipo_permitido:
-			return # Tipo incompatível com o slot de armadura
+			return
 	
 	# Verifica restrição de equipamento se estamos soltando algo no slot de origem
 	if eh_slot_equipamento(origem):
@@ -379,6 +576,9 @@ func trocar_slots(origem: int, destino: int) -> void:
 func eh_slot_equipamento(indice: int) -> bool:
 	return indice >= SLOT_CAPACETE and indice <= SLOT_BOTAS
 
+func eh_slot_bau(indice: int) -> bool:
+	return indice >= BAU_INICIO and indice < TOTAL_SLOTS
+
 func obter_tipo_esperado_slot(indice: int) -> String:
 	match indice:
 		SLOT_CAPACETE: return "capacete"
@@ -403,14 +603,23 @@ func obter_item_ativo() -> Dictionary:
 		return slots[slot_ativo] if slots[slot_ativo] != null else {}
 	return {}
 
+func consumir_item_ativo(quantidade: int = 1) -> void:
+	if slot_ativo < 0 or slot_ativo >= SLOTS_HOTBAR:
+		return
+	if slots[slot_ativo] == null:
+		return
+	slots[slot_ativo]["quantidade"] -= quantidade
+	if slots[slot_ativo]["quantidade"] <= 0:
+		slots[slot_ativo] = null
+	inventario_atualizado.emit()
+
 func trocar_slot_ativo(novo_slot: int) -> void:
 	self.slot_ativo = novo_slot
 
 # ==============================================================================
-# SISTEMA DE CRAFTING (CRIAÇÃO DE ITENS)
+# SISTEMA DE CRAFTING (CRIAÇÃO DE ITENS E MESA DE TRABALHO)
 # ==============================================================================
 
-## Retorna a quantidade total disponível de determinado item nos 27 slots de inventário
 func obter_quantidade_item(id: String) -> int:
 	var total: int = 0
 	for i in range(SLOTS_INVENTARIO):
@@ -418,35 +627,34 @@ func obter_quantidade_item(id: String) -> int:
 			total += slots[i]["quantidade"]
 	return total
 
-## Verifica se o jogador possui todos os ingredientes e espaço na mochila para fabricar a receita
 func pode_criar_receita(receita: Dictionary) -> bool:
 	if not receita.has("ingredientes") or not receita.has("resultado"):
 		return false
 	
-	# 1. Verifica ingredientes necessários
+	# 1. Verifica se exige Mesa de Trabalho
+	if receita.get("requer_mesa", false) and not esta_na_mesa_trabalho:
+		return false
+	
+	# 2. Verifica ingredientes necessários
 	for ing in receita["ingredientes"]:
 		if obter_quantidade_item(ing["id"]) < ing["quantidade"]:
 			return false
 	
-	# 2. Verifica espaço no inventário
+	# 3. Verifica espaço no inventário
 	var id_resultado: String = receita["resultado"]["id"]
-	var qtd_resultado: int = receita["resultado"].get("quantidade", 1)
 	var info_item = itens_db.get(id_resultado, {})
 	
-	# Se for acumulável e já existir no inventário, cabe
 	if info_item.get("acumulavel", false):
 		for i in range(SLOTS_INVENTARIO):
 			if slots[i] != null and slots[i]["id"] == id_resultado:
 				return true
 	
-	# Se houver qualquer slot vazio, cabe
 	for i in range(SLOTS_INVENTARIO):
 		if slots[i] == null:
 			return true
 	
 	return false
 
-## Consome a quantidade de itens especificada do inventário do jogador
 func consumir_item(id: String, quantidade: int) -> bool:
 	if obter_quantidade_item(id) < quantidade:
 		return false
@@ -464,17 +672,14 @@ func consumir_item(id: String, quantidade: int) -> bool:
 	
 	return restante == 0
 
-## Fabrica a receita: consome os materiais, adiciona o resultado e notifica a interface
 func fabricar_item(receita: Dictionary) -> bool:
 	if not pode_criar_receita(receita):
-		print("[Crafting] Não foi possível criar: materiais insuficientes ou mochila cheia.")
+		print("[Crafting] Não foi possível criar: falta material, espaço ou Mesa de Trabalho.")
 		return false
 	
-	# Consome cada ingrediente da receita
 	for ing in receita["ingredientes"]:
 		consumir_item(ing["id"], ing["quantidade"])
 	
-	# Adiciona o item resultante
 	var id_res = receita["resultado"]["id"]
 	var qtd_res = receita["resultado"].get("quantidade", 1)
 	adicionar_item(id_res, qtd_res)
@@ -483,3 +688,73 @@ func fabricar_item(receita: Dictionary) -> bool:
 	print("[Crafting] Item criado com sucesso: ", receita["nome"])
 	return true
 
+# ==============================================================================
+# PERSISTÊNCIA (SALVAR / CARREGAR JOGO)
+# ==============================================================================
+
+func salvar_estado_jogo(pos_player: Vector2 = Vector2.ZERO) -> bool:
+	var dados: Dictionary = {}
+	if FileAccess.file_exists(SAVE_FILE_PATH):
+		var file_r = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)
+		var parsed = JSON.parse_string(file_r.get_as_text())
+		if parsed is Dictionary:
+			dados = parsed
+	
+	if not dados.has("nome"):
+		dados["nome"] = "Começo #1 - Fazenda Paraíso"
+	if not dados.has("data"):
+		var dt = Time.get_datetime_dict_from_system()
+		dados["data"] = "%02d/%02d/%d" % [dt.day, dt.month, dt.year]
+	
+	var slots_serializados: Array = []
+	for s in slots:
+		if s == null:
+			slots_serializados.append(null)
+		else:
+			slots_serializados.append({
+				"id": s["id"],
+				"quantidade": s["quantidade"]
+			})
+	
+	dados["slots"] = slots_serializados
+	dados["slot_ativo"] = slot_ativo
+	dados["player_pos"] = {"x": pos_player.x, "y": pos_player.y}
+	
+	var file_w = FileAccess.open(SAVE_FILE_PATH, FileAccess.WRITE)
+	if file_w == null:
+		return false
+	file_w.store_string(JSON.stringify(dados, "\t"))
+	return true
+
+func carregar_estado_jogo() -> bool:
+	if not FileAccess.file_exists(SAVE_FILE_PATH):
+		return false
+	var file_r = FileAccess.open(SAVE_FILE_PATH, FileAccess.READ)
+	var dados = JSON.parse_string(file_r.get_as_text())
+	if not (dados is Dictionary):
+		return false
+	
+	if dados.has("slots") and dados["slots"] is Array:
+		var arr: Array = dados["slots"]
+		slots.clear()
+		for i in range(TOTAL_SLOTS):
+			if i < arr.size() and arr[i] is Dictionary:
+				var id_item = str(arr[i].get("id", ""))
+				var qtd = int(arr[i].get("quantidade", 1))
+				if itens_db.has(id_item):
+					slots.append(criar_dados_item(id_item, qtd))
+				else:
+					slots.append(null)
+			else:
+				slots.append(null)
+		slot_ativo = int(dados.get("slot_ativo", 0))
+		inventario_atualizado.emit()
+		atualizar_defesa()
+	
+	if dados.has("player_pos") and dados["player_pos"] is Dictionary:
+		posicao_salva_jogador = Vector2(
+			float(dados["player_pos"].get("x", 0.0)),
+			float(dados["player_pos"].get("y", 0.0))
+		)
+		tem_posicao_salva = true
+	return true

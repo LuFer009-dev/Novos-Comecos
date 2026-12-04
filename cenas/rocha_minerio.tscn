@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/rocha_minerio.gd" id="1_rocha"]
-[ext_resource type="Texture2D" path="res://assets/sprites/cenario/rocha_ferro.png" id="2_rocha_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cenario/rochas/rochaFerro-0001.png" id="2_rocha_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(22, 12)
@@ -15,6 +15,7 @@ script = ExtResource("1_rocha")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -4)
+scale = Vector2(0.85, 0.85)
 texture = ExtResource("2_rocha_tex")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

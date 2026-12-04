@@ -1,13 +1,14 @@
 extends CharacterBody2D
 class_name Player
 
-## Gerencia a movimentação em 8 direções e o uso ativo de ferramentas com o mouse e teclado:
-## - Machado: corta árvores e tocos ao clicar neles ou bater na direção deles.
+## Gerencia a movimentação em 8 direções e o uso ativo de ferramentas, armas e interações:
+## - Machado: corta árvores e tocos, dropando Toras de Madeira, Gravetos e Mudas.
 ## - Enxada: ara a terra da fazenda no local clicado.
-## - Picareta: minera rochas de ferro e desmancha canteiros.
+## - Picareta: minera rochas de pedra, agregado de ferro e ouro; desmancha canteiros.
 ## - Regador (Bulling): rega canteiros e acelera o crescimento de árvores.
-## - Espada: desfere golpes.
-## - Comida: alimenta e cura o Luan.
+## - Espadas & Lança de Madeira: ataques físicos com alcance variado.
+## - Mudas e Construções: planta mudas e posiciona Baús e Mesas de Trabalho no mapa.
+## - Tecla F ou clique: interage com Mesas de Trabalho e Baús próximos.
 
 @export var velocidade: float = 160.0
 @export var aceleracao: float = 1200.0
@@ -24,9 +25,15 @@ var direcao_movimento: Vector2 = Vector2.ZERO
 var esta_usando_ferramenta: bool = false
 
 var cena_terra_arada = preload("res://cenas/terra_arada.tscn")
+var cena_arvore = preload("res://cenas/arvore.tscn")
+var cena_mesa_trabalho = preload("res://cenas/mesa_trabalho.tscn")
+var cena_bau = preload("res://cenas/bau.tscn")
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	if InventoryManager.tem_posicao_salva:
+		global_position = InventoryManager.posicao_salva_jogador
+		InventoryManager.tem_posicao_salva = false
 	if sprite:
 		sprite.play("idle")
 	if sprite_ferramenta:
@@ -34,34 +41,86 @@ func _ready() -> void:
 		sprite_ferramenta.z_index = 10
 
 func _physics_process(delta: float) -> void:
+	if HUD.inventario_aberto:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		if sprite:
+			sprite.play("idle")
+		return
+	
 	if esta_usando_ferramenta:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
 	
 	processar_movimento(delta)
+	atualizar_proximidade_mesa_trabalho()
+
+func atualizar_proximidade_mesa_trabalho() -> void:
+	var perto = false
+	for mesa in get_tree().get_nodes_in_group("mesas_trabalho"):
+		if is_instance_valid(mesa) and global_position.distance_to(mesa.global_position) <= 85.0:
+			perto = true
+			break
+	if not HUD.inventario_aberto:
+		InventoryManager.esta_na_mesa_trabalho = perto
 
 func _input(event: InputEvent) -> void:
-	# Não usa ferramentas se a janela de inventário estiver aberta na tela
 	if HUD.inventario_aberto:
 		return
 	
-	# Clique com botão esquerdo do mouse
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var mouse_tela = get_viewport().get_mouse_position()
 		var tela_tamanho = get_viewport_rect().size
 		
-		# Ignora cliques sobre a barra de ferramentas (na parte inferior central da tela)
-		if mouse_tela.y > tela_tamanho.y - 95 and abs(mouse_tela.x - tela_tamanho.x * 0.5) < 220:
+		# Ignora cliques sobre a barra de ferramentas inferior
+		if mouse_tela.y > tela_tamanho.y - 95 and abs(mouse_tela.x - tela_tamanho.x * 0.5) < 280:
+			return
+		# Ignora cliques sobre o botão de pausa no canto superior direito ou corações no topo esquerdo
+		if mouse_tela.y < 85 and (mouse_tela.x > tela_tamanho.x - 100 or mouse_tela.x < 280):
 			return
 		
-		usar_ferramenta_no_ponto(get_global_mouse_position())
+		var pos_mundo = get_global_mouse_position()
+		if tentar_interagir_objeto_em(pos_mundo):
+			get_viewport().set_input_as_handled()
+			return
+		
+		usar_ferramenta_no_ponto(pos_mundo)
 		get_viewport().set_input_as_handled()
 	
-	# Barra de Espaço (ação na direção em que está olhando)
-	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_SPACE:
-		usar_ferramenta_no_ponto(global_position + direcao_olhar * 32.0)
-		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_F:
+			if tentar_interagir_objeto_proximo():
+				get_viewport().set_input_as_handled()
+		elif event.physical_keycode == KEY_SPACE:
+			usar_ferramenta_no_ponto(global_position + direcao_olhar * 32.0)
+			get_viewport().set_input_as_handled()
+
+func tentar_interagir_objeto_em(pos_mundo: Vector2) -> bool:
+	for mesa in get_tree().get_nodes_in_group("mesas_trabalho"):
+		if is_instance_valid(mesa) and mesa.global_position.distance_to(pos_mundo) <= 26.0 and global_position.distance_to(mesa.global_position) <= 85.0:
+			mesa.interagir()
+			return true
+	for bau in get_tree().get_nodes_in_group("baus"):
+		if is_instance_valid(bau) and bau.global_position.distance_to(pos_mundo) <= 26.0 and global_position.distance_to(bau.global_position) <= 85.0:
+			bau.interagir()
+			return true
+	return false
+
+func tentar_interagir_objeto_proximo() -> bool:
+	var melhor_dist = 85.0
+	var alvo = null
+	for obj in get_tree().get_nodes_in_group("mesas_trabalho") + get_tree().get_nodes_in_group("baus"):
+		if not is_instance_valid(obj):
+			continue
+		var d = global_position.distance_to(obj.global_position)
+		if d <= melhor_dist:
+			melhor_dist = d
+			alvo = obj
+	if alvo and alvo.has_method("interagir"):
+		alvo.interagir()
+		return true
+	return false
 
 func processar_movimento(delta: float) -> void:
 	var input := Vector2.ZERO
@@ -98,9 +157,9 @@ func atualizar_orientacao_visual(dir_x: float) -> void:
 	if sprite == null:
 		return
 	if dir_x > 0.05:
-		sprite.flip_h = true  # Olha para a direita
+		sprite.flip_h = true
 	elif dir_x < -0.05:
-		sprite.flip_h = false # Olha para a esquerda
+		sprite.flip_h = false
 
 func usar_ferramenta_no_ponto(pos_alvo: Vector2) -> void:
 	if esta_usando_ferramenta:
@@ -114,16 +173,13 @@ func usar_ferramenta_no_ponto(pos_alvo: Vector2) -> void:
 	var id = item_ativo.get("id", "")
 	var icone = item_ativo.get("icone", null)
 	
-	# Vira o Luan em direção ao ponto de clique
 	var vetor_clique = pos_alvo - global_position
 	if vetor_clique.length() > 6.0:
 		direcao_olhar = vetor_clique.normalized()
 		atualizar_orientacao_visual(direcao_olhar.x)
 	
-	# Executa animação visual do balanço
 	animar_balanco_ferramenta(icone)
 	
-	# Se clicou perto (até 110px), usa o ponto do clique; senão, usa a frente do Luan
 	var dist = global_position.distance_to(pos_alvo)
 	var pos_acao = pos_alvo if dist <= 110.0 else (global_position + direcao_olhar * 32.0)
 	
@@ -138,7 +194,15 @@ func usar_ferramenta_no_ponto(pos_alvo: Vector2) -> void:
 			elif id == "bulling":
 				acao_regador(pos_acao)
 		"arma":
-			print("[Espada] Luan atacou com a Espada de Prata!")
+			print("[%s] Luan desferiu golpe (Dano: %d, Alcance: %d)!" % [item_ativo.get("nome", "Arma"), item_ativo.get("dano", 10), int(item_ativo.get("alcance", 50))])
+		"semente":
+			if id == "muda_carvalho":
+				acao_plantar_muda(pos_acao)
+		"construcao":
+			if id == "mesa_trabalho":
+				acao_posicionar_estrutura(pos_acao, cena_mesa_trabalho, "mesas_trabalho")
+			elif id == "bau_madeira":
+				acao_posicionar_estrutura(pos_acao, cena_bau, "baus")
 		"comida":
 			comer_alimento()
 
@@ -148,9 +212,13 @@ func animar_balanco_ferramenta(icone_textura: Texture2D) -> void:
 	
 	esta_usando_ferramenta = true
 	sprite_ferramenta.texture = icone_textura
+	var tam = icone_textura.get_size()
+	if tam.x >= 28.0 or tam.y >= 28.0:
+		sprite_ferramenta.scale = Vector2(0.55, 0.55)
+	else:
+		sprite_ferramenta.scale = Vector2(0.9, 0.9)
 	sprite_ferramenta.visible = true
 	
-	# Aponta o pivot para a direção em que o Luan está interagindo
 	pivot_ferramenta.rotation = direcao_olhar.angle()
 	
 	var ang_inicio = -50.0
@@ -189,9 +257,8 @@ func acao_machado(pos: Vector2) -> void:
 
 # --- 2. AÇÃO DA PICARETA ---
 func acao_picareta(pos: Vector2) -> void:
-	# 1. Procura rochas de minério
 	var rocha_mais_proxima: RochaMinerio = null
-	var menor_dist = 50.0
+	var menor_dist = 55.0
 	
 	for rocha in get_tree().get_nodes_in_group("rochas"):
 		if not is_instance_valid(rocha):
@@ -206,7 +273,6 @@ func acao_picareta(pos: Vector2) -> void:
 		rocha_mais_proxima.golpear_rocha()
 		return
 	
-	# 2. Se bater em um canteiro de terra arada, desmancha-o
 	for terra in get_tree().get_nodes_in_group("terras_aradas"):
 		if not is_instance_valid(terra):
 			continue
@@ -220,13 +286,11 @@ func acao_picareta(pos: Vector2) -> void:
 func acao_enxada(pos: Vector2) -> void:
 	var tile_pos = Vector2(round(pos.x / 32.0) * 32.0, round(pos.y / 32.0) * 32.0)
 	
-	# Verifica se já existe um canteiro nesta posição
 	for terra in get_tree().get_nodes_in_group("terras_aradas"):
 		if is_instance_valid(terra) and terra.global_position.distance_to(tile_pos) < 18.0:
 			print("[Enxada] Este solo já está arado.")
 			return
 	
-	# Verifica se não há obstáculo na posição
 	for obstaculo in get_tree().get_nodes_in_group("arvores") + get_tree().get_nodes_in_group("rochas"):
 		if is_instance_valid(obstaculo) and obstaculo.global_position.distance_to(tile_pos) < 24.0:
 			print("[Enxada] Terreno bloqueado.")
@@ -252,12 +316,37 @@ func acao_regador(pos: Vector2) -> void:
 	
 	print("[Regador] Água espirrada no solo.")
 
-# --- 5. COMIDA ---
+# --- 5. PLANTAR MUDA ---
+func acao_plantar_muda(pos: Vector2) -> void:
+	for obstaculo in get_tree().get_nodes_in_group("arvores") + get_tree().get_nodes_in_group("rochas"):
+		if is_instance_valid(obstaculo) and obstaculo.global_position.distance_to(pos) < 26.0:
+			print("[Plantio] Espaço ocupado!")
+			return
+	var nova_arvore = cena_arvore.instantiate() as Arvore
+	nova_arvore.estagio_atual = Arvore.Estagio.BROTO
+	nova_arvore.global_position = pos
+	get_parent().add_child(nova_arvore)
+	InventoryManager.consumir_item_ativo(1)
+	print("[Plantio] Muda de Carvalho plantada em: ", pos)
+
+# --- 6. POSICIONAR ESTRUTURAS (MESA DE TRABALHO / BAÚ) ---
+func acao_posicionar_estrutura(pos: Vector2, cena_estrutura: PackedScene, grupo: String) -> void:
+	var grid_pos = Vector2(round(pos.x / 16.0) * 16.0, round(pos.y / 16.0) * 16.0)
+	if grid_pos.distance_to(global_position) < 22.0:
+		grid_pos = global_position + direcao_olhar * 32.0
+	for obj in get_tree().get_nodes_in_group(grupo):
+		if is_instance_valid(obj) and obj.global_position.distance_to(grid_pos) < 24.0:
+			print("[Construção] Já existe uma estrutura neste local.")
+			return
+	var inst = cena_estrutura.instantiate()
+	inst.global_position = grid_pos
+	get_parent().add_child(inst)
+	InventoryManager.consumir_item_ativo(1)
+	print("[Construção] Estrutura posicionada em: ", grid_pos)
+
+# --- 7. COMIDA ---
 func comer_alimento() -> void:
 	if stats and stats.vida_atual < stats.vida_maxima:
 		stats.curar(20.0)
-		InventoryManager.slots[InventoryManager.slot_ativo]["quantidade"] -= 1
-		if InventoryManager.slots[InventoryManager.slot_ativo]["quantidade"] <= 0:
-			InventoryManager.slots[InventoryManager.slot_ativo] = null
-		InventoryManager.inventario_atualizado.emit()
+		InventoryManager.consumir_item_ativo(1)
 		print("[Comida] Luan comeu e recuperou 20 HP!")

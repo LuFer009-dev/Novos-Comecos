@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/tela_inicio.gd" id="1_inicio"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/menu/tacacaIcone.png" id="2_tacaca"]
@@ -8,55 +8,25 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/personagens/Luan/frames/idle_3.png" id="6_idle3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/personagens/Luan/frames/idle_4.png" id="7_idle4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/personagens/Luan/frames/idle_5.png" id="8_idle5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnContinuar-0001.png" id="9_btn_cont"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnOpcoes-0001.png" id="10_btn_opc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnSair-0002.png" id="11_btn_sair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/btnFechar-0001.png" id="12_fechar"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
-bg_color = Color(1, 0.88, 0.45, 0.88)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.76, 0.61, 0.05, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
-bg_color = Color(1, 0.95, 0.65, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.9, 0.75, 0.1, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
-bg_color = Color(0.88, 0.75, 0.35, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.65, 0.5, 0.02, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-
-[sub_resource type="Theme" id="Theme_menu_btn"]
-Button/colors/font_color = Color(0.12, 0.08, 0.04, 1)
-Button/colors/font_hover_color = Color(0.05, 0.03, 0.01, 1)
-Button/colors/font_pressed_color = Color(0, 0, 0, 1)
-Button/font_sizes/font_size = 18
-Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
-Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
-Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
-Button/styles/focus = SubResource("StyleBoxFlat_btn_hover")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_madeira"]
+bg_color = Color(0.55, 0.33, 0.13, 0.98)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.95, 0.78, 0.25, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sombra"]
-bg_color = Color(0.16, 0.38, 0.11, 0.75)
+bg_color = Color(0.16, 0.38, 0.11, 0.8)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -99,9 +69,9 @@ script = ExtResource("1_inicio")
 
 [node name="PainelEsquerdo" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = -1
+anchor_right = 0.48
 anchor_bottom = 1.0
-offset_right = 640.0
 grow_vertical = 2
 color = Color(1, 0.72, 0.35, 1)
 
@@ -112,12 +82,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -320.0
-offset_right = 170.0
-offset_bottom = 320.0
+offset_left = -165.0
+offset_top = -310.0
+offset_right = 165.0
+offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="LogoContainer" type="VBoxContainer" parent="PainelEsquerdo/VBoxCentral"]
@@ -126,7 +97,8 @@ theme_override_constants/separation = 6
 alignment = 1
 
 [node name="LogoIcone" type="TextureRect" parent="PainelEsquerdo/VBoxCentral/LogoContainer"]
-custom_minimum_size = Vector2(160, 160)
+texture_filter = 1
+custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_tacaca")
@@ -135,82 +107,100 @@ stretch_mode = 5
 
 [node name="TituloJogo" type="Label" parent="PainelEsquerdo/VBoxCentral/LogoContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.12, 0.08, 0.04, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.1, 0.06, 0.03, 1)
+theme_override_font_sizes/font_size = 28
 text = "NOVOS COMEÇOS"
 horizontal_alignment = 1
 
 [node name="Espacador" type="Control" parent="PainelEsquerdo/VBoxCentral"]
-custom_minimum_size = Vector2(0, 24)
+custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 
 [node name="Botoes" type="VBoxContainer" parent="PainelEsquerdo/VBoxCentral"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 26
 alignment = 1
 
-[node name="BtnContinuar" type="Button" parent="PainelEsquerdo/VBoxCentral/Botoes"]
-custom_minimum_size = Vector2(320, 54)
+[node name="BtnContinuar" type="TextureButton" parent="PainelEsquerdo/VBoxCentral/Botoes"]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 96)
 layout_mode = 2
-theme = SubResource("Theme_menu_btn")
-text = "Continuar Jornada"
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_btn_cont")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="BtnConquistas" type="Button" parent="PainelEsquerdo/VBoxCentral/Botoes"]
-custom_minimum_size = Vector2(320, 54)
+[node name="BtnOpcoes" type="TextureButton" parent="PainelEsquerdo/VBoxCentral/Botoes"]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 96)
 layout_mode = 2
-theme = SubResource("Theme_menu_btn")
-text = "Conquistas"
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_btn_opc")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="BtnConfiguracoes" type="Button" parent="PainelEsquerdo/VBoxCentral/Botoes"]
-custom_minimum_size = Vector2(320, 54)
+[node name="BtnSair" type="TextureButton" parent="PainelEsquerdo/VBoxCentral/Botoes"]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 96)
 layout_mode = 2
-theme = SubResource("Theme_menu_btn")
-text = "Configurações"
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_btn_sair")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="BtnSair" type="Button" parent="PainelEsquerdo/VBoxCentral/Botoes"]
-custom_minimum_size = Vector2(320, 54)
-layout_mode = 2
-theme = SubResource("Theme_menu_btn")
-text = "Sair"
+[node name="BtnConquistas" type="Button" parent="PainelEsquerdo"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -46.0
+offset_right = 148.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+text = "🏆 Conquistas"
 
 [node name="PainelDireito" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
+anchors_preset = -1
+anchor_left = 0.48
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -640.0
 grow_horizontal = 0
 grow_vertical = 2
-color = Color(0.27, 0.6, 0.19, 1)
+color = Color(0.24, 0.59, 0.19, 1)
 
 [node name="Sombra" type="Panel" parent="PainelDireito"]
-custom_minimum_size = Vector2(150, 42)
+custom_minimum_size = Vector2(160, 44)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -75.0
-offset_top = 95.0
-offset_right = 75.0
-offset_bottom = 137.0
+offset_left = -80.0
+offset_top = 100.0
+offset_right = 80.0
+offset_bottom = 144.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sombra")
 
 [node name="LuanAnim" type="AnimatedSprite2D" parent="PainelDireito"]
 texture_filter = 1
-position = Vector2(320, 360)
-scale = Vector2(8, 8)
+position = Vector2(330, 360)
+scale = Vector2(8.5, 8.5)
 sprite_frames = SubResource("SpriteFrames_luan")
 animation = &"idle"
 autoplay = "idle"
 
 [node name="ModalConquistas" type="Panel" parent="."]
 visible = false
-custom_minimum_size = Vector2(460, 320)
+custom_minimum_size = Vector2(460, 300)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -218,20 +208,21 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -230.0
-offset_top = -160.0
+offset_top = -150.0
 offset_right = 230.0
-offset_bottom = 160.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_madeira")
 
 [node name="VBox" type="VBoxContainer" parent="ModalConquistas"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
+offset_left = 22.0
 offset_top = 20.0
-offset_right = -20.0
+offset_right = -22.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -239,7 +230,7 @@ theme_override_constants/separation = 14
 
 [node name="Titulo" type="Label" parent="ModalConquistas/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
 theme_override_font_sizes/font_size = 18
 text = "🏆 CONQUISTAS"
 horizontal_alignment = 1
@@ -248,20 +239,31 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 13
-text = "• Primeiro Machado: Derrube sua primeira árvore.
-• Lavrador Dedicado: Are e plante seu primeiro canteiro.
-• Forjador das Sombras: Fabrique uma espada de prata.
-• O Primeiro Passo: Salve seu primeiro Começo!"
+text = "• Primeiro Machado: Derrube uma árvore e colha Toras de Madeira.
+• Mineração Bruta: Extraia Pedra, Agregado de Ferro e Ouro.
+• Carpinteiro da Fazenda: Use a Mesa de Trabalho para criar ferramentas.
+• O Primeiro Passo: Salve seu primeiro Começo no Baú ou Pausa!"
 
-[node name="BtnFecharConquistas" type="Button" parent="ModalConquistas/VBox"]
-custom_minimum_size = Vector2(100, 34)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Fechar"
+[node name="BtnFecharConquistas" type="TextureButton" parent="ModalConquistas"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 46.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_fechar")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="ModalConfiguracoes" type="Panel" parent="."]
 visible = false
-custom_minimum_size = Vector2(460, 320)
+custom_minimum_size = Vector2(460, 300)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -269,20 +271,21 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -230.0
-offset_top = -160.0
+offset_top = -150.0
 offset_right = 230.0
-offset_bottom = 160.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_madeira")
 
 [node name="VBox" type="VBoxContainer" parent="ModalConfiguracoes"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 20.0
+offset_left = 22.0
 offset_top = 20.0
-offset_right = -20.0
+offset_right = -22.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -290,24 +293,43 @@ theme_override_constants/separation = 14
 
 [node name="Titulo" type="Label" parent="ModalConfiguracoes/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
 theme_override_font_sizes/font_size = 18
-text = "⚙️ CONFIGURAÇÕES"
+text = "⚙️ OPÇÕES"
 horizontal_alignment = 1
+
+[node name="CheckTelaCheia" type="CheckButton" parent="ModalConfiguracoes/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Modo Tela Cheia"
 
 [node name="Texto" type="Label" parent="ModalConfiguracoes/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 13
-text = "Resolução: 1280x720 (Pixel-Perfect)
-Taxa de Quadros: 60 FPS
-Controles: WASD (Andar), Teclas 1-6 (Hotbar), E (Mochila)"
+text = "Controles da Fazenda:
+• WASD / Setas: Movimentação
+• 1 a 6 / Roda do Mouse: Selecionar ferramenta
+• Clique Esquerdo / Espaço: Usar ferramenta
+• E: Abrir Mochila  |  F: Mesa de Trabalho / Baú
+• ESC: Pausar e Salvar Jogo"
 
-[node name="BtnFecharConfig" type="Button" parent="ModalConfiguracoes/VBox"]
-custom_minimum_size = Vector2(100, 34)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Fechar"
+[node name="BtnFecharConfig" type="TextureButton" parent="ModalConfiguracoes"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 46.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_fechar")
+ignore_texture_size = true
+stretch_mode = 5
 
-[connection signal="pressed" from="ModalConquistas/VBox/BtnFecharConquistas" to="." method="_on_fechar_modal_conquistas_pressed"]
-[connection signal="pressed" from="ModalConfiguracoes/VBox/BtnFecharConfig" to="." method="_on_fechar_modal_config_pressed"]
+[connection signal="pressed" from="ModalConquistas/BtnFecharConquistas" to="." method="_on_fechar_modal_conquistas_pressed"]
+[connection signal="pressed" from="ModalConfiguracoes/BtnFecharConfig" to="." method="_on_fechar_modal_config_pressed"]

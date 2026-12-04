@@ -1,8 +1,8 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scripts/slot_ui.gd" id="2_slot_ui"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/MolduraSlot.png" id="3_slot_frame"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/slot-0001.png" id="3_slot_frame"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/seletor_ativo.png" id="4_seletor"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/mochila-0001.png" id="5_mochila"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/Equipamentos/SlotCapacete-0001.png" id="6_sil_cap"]
@@ -10,31 +10,74 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/Equipamentos/SlotCalcas-0001.png" id="8_sil_cal"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/Equipamentos/SlotBotas-0001.png" id="9_sil_bot"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/vida/vida-0001.png" id="10_vida"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/btnFechar-0001.png" id="11_fechar"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/btnVerificado-0001.png" id="12_verif"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/btnFechar-0001.png" id="11_fechar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/btnVerificado-0001.png" id="12_verif"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/inventario/lupa-0001.png" id="13_lupa"]
 [ext_resource type="Texture2D" path="res://assets/sprites/personagens/Luan/frames/idle_0.png" id="14_luan_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnPausa-0001.png" id="15_btn_pausa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnContinuar-0001.png" id="16_btn_cont"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnSalvar-0001.png" id="17_btn_salvar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnOpcoes-0001.png" id="18_btn_opc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/botoes/BtnSair-0002.png" id="19_btn_sair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/itens/Ferramentas/machadoMadeira-0001.png" id="20_aba_craft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/bau-0001.png" id="21_aba_bau"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tray_hotbar"]
+bg_color = Color(0.45, 0.25, 0.09, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.28, 0.14, 0.04, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel_madeira"]
-bg_color = Color(0.58, 0.35, 0.12, 0.96)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.36, 0.2, 0.05, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+bg_color = Color(0.77, 0.51, 0.26, 0.98)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.35, 0.18, 0.06, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 
-[node name="HUD" type="CanvasLayer"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subpainel"]
+bg_color = Color(0.86, 0.65, 0.4, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.42, 0.23, 0.08, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_retrato"]
+bg_color = Color(0.39, 0.72, 0.88, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.18, 0.06, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="HUD" type="CanvasLayer" groups=["hud"]]
 script = ExtResource("1_hud")
 
 [node name="PainelStatus" type="MarginContainer" parent="."]
-offset_left = 20.0
+offset_left = 24.0
 offset_top = 20.0
-offset_right = 260.0
-offset_bottom = 60.0
+offset_right = 270.0
+offset_bottom = 72.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PainelStatus"]
 layout_mode = 2
@@ -44,38 +87,60 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Coracao1" type="TextureRect" parent="PainelStatus/VBoxContainer/ContainerVidaCoracoes"]
-custom_minimum_size = Vector2(28, 28)
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture = ExtResource("10_vida")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Coracao2" type="TextureRect" parent="PainelStatus/VBoxContainer/ContainerVidaCoracoes"]
-custom_minimum_size = Vector2(28, 28)
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture = ExtResource("10_vida")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Coracao3" type="TextureRect" parent="PainelStatus/VBoxContainer/ContainerVidaCoracoes"]
-custom_minimum_size = Vector2(28, 28)
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture = ExtResource("10_vida")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Coracao4" type="TextureRect" parent="PainelStatus/VBoxContainer/ContainerVidaCoracoes"]
-custom_minimum_size = Vector2(28, 28)
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture = ExtResource("10_vida")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Coracao5" type="TextureRect" parent="PainelStatus/VBoxContainer/ContainerVidaCoracoes"]
-custom_minimum_size = Vector2(28, 28)
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 texture = ExtResource("10_vida")
 expand_mode = 1
+stretch_mode = 5
+
+[node name="BotaoPausa" type="TextureButton" parent="."]
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 68.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "Menu de Pausa [ESC]"
+texture_normal = ExtResource("15_btn_pausa")
+ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BarraFerramentas" type="Control" parent="."]
@@ -85,9 +150,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -210.0
-offset_top = -90.0
-offset_right = 210.0
+offset_left = -245.0
+offset_top = -94.0
+offset_right = 245.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -97,56 +162,102 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -160.0
-offset_top = -24.0
-offset_right = 160.0
-offset_bottom = -2.0
+offset_left = -180.0
+offset_top = -26.0
+offset_right = 180.0
+offset_bottom = -4.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_color = Color(1, 0.94, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 14
 text = "[Tecla 1] Enxada de Madeira"
 horizontal_alignment = 1
 
-[node name="FundoBarra" type="ColorRect" parent="BarraFerramentas"]
+[node name="FundoBarra" type="Panel" parent="BarraFerramentas"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.08, 0.08, 0.1, 0.88)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tray_hotbar")
 
-[node name="SlotsContainer" type="HBoxContainer" parent="BarraFerramentas"]
+[node name="BotaoMochila" type="TextureButton" parent="BarraFerramentas"]
+texture_filter = 1
+custom_minimum_size = Vector2(54, 54)
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 12.0
-offset_top = -24.0
-offset_right = 348.0
-offset_bottom = 24.0
+offset_left = 14.0
+offset_top = -27.0
+offset_right = 68.0
+offset_bottom = 27.0
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+tooltip_text = "Abrir Mochila [E]"
+texture_normal = ExtResource("5_mochila")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LabelE" type="Label" parent="BarraFerramentas/BotaoMochila"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -16.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "[E]"
+
+[node name="SlotsContainer" type="HBoxContainer" parent="BarraFerramentas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -402.0
+offset_top = -26.0
+offset_right = -14.0
+offset_bottom = 26.0
+grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Slot1" type="TextureRect" parent="BarraFerramentas/SlotsContainer"]
-custom_minimum_size = Vector2(48, 48)
+texture_filter = 1
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 texture = ExtResource("3_slot_frame")
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_slot_ui")
 
 [node name="ItemIcon" type="TextureRect" parent="BarraFerramentas/SlotsContainer/Slot1"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -159,6 +270,7 @@ offset_left = 4.0
 offset_top = 2.0
 offset_right = 16.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.03, 1)
 theme_override_font_sizes/font_size = 11
 text = "1"
 
@@ -169,33 +281,39 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -22.0
 offset_top = -16.0
 offset_right = -4.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
 [node name="Slot2" type="TextureRect" parent="BarraFerramentas/SlotsContainer"]
-custom_minimum_size = Vector2(48, 48)
+texture_filter = 1
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 texture = ExtResource("3_slot_frame")
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_slot_ui")
 
 [node name="ItemIcon" type="TextureRect" parent="BarraFerramentas/SlotsContainer/Slot2"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -208,6 +326,7 @@ offset_left = 4.0
 offset_top = 2.0
 offset_right = 16.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.03, 1)
 theme_override_font_sizes/font_size = 11
 text = "2"
 
@@ -218,33 +337,39 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -22.0
 offset_top = -16.0
 offset_right = -4.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
 [node name="Slot3" type="TextureRect" parent="BarraFerramentas/SlotsContainer"]
-custom_minimum_size = Vector2(48, 48)
+texture_filter = 1
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 texture = ExtResource("3_slot_frame")
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_slot_ui")
 
 [node name="ItemIcon" type="TextureRect" parent="BarraFerramentas/SlotsContainer/Slot3"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -257,6 +382,7 @@ offset_left = 4.0
 offset_top = 2.0
 offset_right = 16.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.03, 1)
 theme_override_font_sizes/font_size = 11
 text = "3"
 
@@ -267,33 +393,39 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -22.0
 offset_top = -16.0
 offset_right = -4.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
 [node name="Slot4" type="TextureRect" parent="BarraFerramentas/SlotsContainer"]
-custom_minimum_size = Vector2(48, 48)
+texture_filter = 1
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 texture = ExtResource("3_slot_frame")
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_slot_ui")
 
 [node name="ItemIcon" type="TextureRect" parent="BarraFerramentas/SlotsContainer/Slot4"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -306,6 +438,7 @@ offset_left = 4.0
 offset_top = 2.0
 offset_right = 16.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.03, 1)
 theme_override_font_sizes/font_size = 11
 text = "4"
 
@@ -316,33 +449,39 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -22.0
 offset_top = -16.0
 offset_right = -4.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
 [node name="Slot5" type="TextureRect" parent="BarraFerramentas/SlotsContainer"]
-custom_minimum_size = Vector2(48, 48)
+texture_filter = 1
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 texture = ExtResource("3_slot_frame")
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_slot_ui")
 
 [node name="ItemIcon" type="TextureRect" parent="BarraFerramentas/SlotsContainer/Slot5"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -355,6 +494,7 @@ offset_left = 4.0
 offset_top = 2.0
 offset_right = 16.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.03, 1)
 theme_override_font_sizes/font_size = 11
 text = "5"
 
@@ -365,33 +505,39 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -22.0
 offset_top = -16.0
 offset_right = -4.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
 [node name="Slot6" type="TextureRect" parent="BarraFerramentas/SlotsContainer"]
-custom_minimum_size = Vector2(48, 48)
+texture_filter = 1
+custom_minimum_size = Vector2(52, 52)
 layout_mode = 2
 texture = ExtResource("3_slot_frame")
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("2_slot_ui")
 
 [node name="ItemIcon" type="TextureRect" parent="BarraFerramentas/SlotsContainer/Slot6"]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = 16.0
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -404,6 +550,7 @@ offset_left = 4.0
 offset_top = 2.0
 offset_right = 16.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.25, 0.12, 0.03, 1)
 theme_override_font_sizes/font_size = 11
 text = "6"
 
@@ -414,56 +561,26 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.0
+offset_left = -22.0
 offset_top = -16.0
 offset_right = -4.0
 offset_bottom = -2.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
-[node name="BotaoMochila" type="TextureButton" parent="BarraFerramentas"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -58.0
-offset_top = -24.0
-offset_right = -10.0
-offset_bottom = 24.0
-grow_horizontal = 0
-grow_vertical = 2
-texture_normal = ExtResource("5_mochila")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="LabelE" type="Label" parent="BarraFerramentas/BotaoMochila"]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -16.0
-offset_right = -2.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 0.4, 1)
-theme_override_font_sizes/font_size = 11
-text = "[E]"
-
 [node name="SeletorAtivo" type="TextureRect" parent="BarraFerramentas"]
-custom_minimum_size = Vector2(54, 54)
+texture_filter = 1
+custom_minimum_size = Vector2(58, 58)
 layout_mode = 0
-offset_left = 9.0
-offset_top = 9.0
-offset_right = 63.0
-offset_bottom = 63.0
+offset_left = 74.0
+offset_top = 10.0
+offset_right = 132.0
+offset_bottom = 68.0
 mouse_filter = 2
 texture = ExtResource("4_seletor")
 expand_mode = 1
@@ -488,17 +605,17 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.45)
 
 [node name="PainelCentral" type="Panel" parent="JanelaInventario"]
-custom_minimum_size = Vector2(640, 340)
+custom_minimum_size = Vector2(740, 400)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -320.0
-offset_top = -170.0
-offset_right = 320.0
-offset_bottom = 170.0
+offset_left = -370.0
+offset_top = -215.0
+offset_right = 370.0
+offset_bottom = 185.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_painel_madeira")
@@ -508,55 +625,421 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -300.0
-offset_top = 10.0
-offset_right = 220.0
-offset_bottom = 42.0
+offset_left = -345.0
+offset_top = 12.0
+offset_right = 270.0
+offset_bottom = 48.0
 grow_horizontal = 2
 theme_override_constants/separation = 12
 
 [node name="BotaoAbaMochila" type="Button" parent="JanelaInventario/PainelCentral/BarraAbas"]
-custom_minimum_size = Vector2(185, 32)
+custom_minimum_size = Vector2(180, 36)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "🎒 Mochila & Equipamentos"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+icon = ExtResource("5_mochila")
+expand_icon = true
+text = "Mochila & Armadura"
 
 [node name="BotaoAbaCrafting" type="Button" parent="JanelaInventario/PainelCentral/BarraAbas"]
-custom_minimum_size = Vector2(165, 32)
+custom_minimum_size = Vector2(175, 36)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "🔨 Criação (Crafting)"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+icon = ExtResource("20_aba_craft")
+expand_icon = true
+text = "Criação / Mesa"
 
-[node name="BotaoFechar" type="Button" parent="JanelaInventario/PainelCentral"]
-custom_minimum_size = Vector2(32, 32)
+[node name="BotaoAbaBau" type="Button" parent="JanelaInventario/PainelCentral/BarraAbas"]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+icon = ExtResource("21_aba_bau")
+expand_icon = true
+text = "Baú"
+
+[node name="BotaoFechar" type="TextureButton" parent="JanelaInventario/PainelCentral"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -42.0
-offset_top = 8.0
+offset_left = -46.0
+offset_top = 12.0
 offset_right = -10.0
-offset_bottom = 40.0
+offset_bottom = 48.0
 grow_horizontal = 0
-icon = ExtResource("11_fechar")
-expand_icon = true
+mouse_default_cursor_shape = 2
+tooltip_text = "Fechar [E]"
+texture_normal = ExtResource("11_fechar")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="BotaoConfirmar" type="Button" parent="JanelaInventario/PainelCentral"]
-custom_minimum_size = Vector2(32, 32)
+[node name="PainelArmaduras" type="Panel" parent="JanelaInventario/PainelCentral"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 235.0
+offset_bottom = 352.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpainel")
+
+[node name="HBoxPerfil" type="HBoxContainer" parent="JanelaInventario/PainelCentral/PainelArmaduras"]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="CardRetrato" type="Panel" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil"]
+custom_minimum_size = Vector2(105, 130)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_retrato")
+
+[node name="ChaoGramaMini" type="ColorRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/CardRetrato"]
+layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -42.0
-offset_top = -42.0
-offset_right = -10.0
-offset_bottom = -10.0
-grow_horizontal = 0
+offset_left = 3.0
+offset_top = -34.0
+offset_right = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
 grow_vertical = 0
-icon = ExtResource("12_verif")
-expand_icon = true
+color = Color(0.27, 0.62, 0.21, 1)
+
+[node name="PreviewPersonagem" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/CardRetrato"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -46.0
+offset_right = 38.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_luan_idle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContainerArmaduras" type="VBoxContainer" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="SlotCapacete" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_slot_frame")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_slot_ui")
+
+[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotCapacete"]
+modulate = Color(1, 1, 1, 0.45)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_sil_cap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotCapacete"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotCapacete"]
+layout_mode = 0
+
+[node name="SlotPeitoral" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_slot_frame")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_slot_ui")
+
+[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotPeitoral"]
+modulate = Color(1, 1, 1, 0.45)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_sil_pei")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotPeitoral"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotPeitoral"]
+layout_mode = 0
+
+[node name="SlotCalca" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_slot_frame")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_slot_ui")
+
+[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotCalca"]
+modulate = Color(1, 1, 1, 0.45)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_sil_cal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotCalca"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotCalca"]
+layout_mode = 0
+
+[node name="SlotBotas" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_slot_frame")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("2_slot_ui")
+
+[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotBotas"]
+modulate = Color(1, 1, 1, 0.45)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_sil_bot")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotBotas"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -15.0
+offset_right = 15.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/HBoxPerfil/ContainerArmaduras/SlotBotas"]
+layout_mode = 0
+
+[node name="LabelDefesa" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.18, 0.09, 0.02, 1)
+theme_override_font_sizes/font_size = 13
+text = "🛡️ Defesa: 0"
+horizontal_alignment = 1
+
+[node name="PainelBau" type="Panel" parent="JanelaInventario/PainelCentral"]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 235.0
+offset_bottom = 352.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpainel")
+
+[node name="VBoxBau" type="VBoxContainer" parent="JanelaInventario/PainelCentral/PainelBau"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = -10.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TituloBau" type="Label" parent="JanelaInventario/PainelCentral/PainelBau/VBoxBau"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.12, 0.03, 1)
+theme_override_font_sizes/font_size = 14
+text = "📦 BAÚ DA FAZENDA"
+horizontal_alignment = 1
+
+[node name="GridBau" type="GridContainer" parent="JanelaInventario/PainelCentral/PainelBau/VBoxBau"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="InfoBau" type="Label" parent="JanelaInventario/PainelCentral/PainelBau/VBoxBau"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.16, 0.05, 1)
+theme_override_font_sizes/font_size = 11
+text = "Arraste itens entre a Mochila e o Baú para guardar ou retirar."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PainelMochilaGrid" type="Panel" parent="JanelaInventario/PainelCentral"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 60.0
+offset_right = 720.0
+offset_bottom = 352.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpainel")
+
+[node name="TituloGrid" type="Label" parent="JanelaInventario/PainelCentral/PainelMochilaGrid"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.24, 0.12, 0.03, 1)
+theme_override_font_sizes/font_size = 13
+text = "ITENS NA MOCHILA (27 SLOTS)"
+
+[node name="GridSlots" type="GridContainer" parent="JanelaInventario/PainelCentral/PainelMochilaGrid"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -65.0
+offset_right = 219.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 8
+columns = 9
 
 [node name="Dica" type="Label" parent="JanelaInventario/PainelCentral"]
 layout_mode = 1
@@ -565,261 +1048,16 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -250.0
-offset_top = -28.0
-offset_right = 250.0
-offset_bottom = -8.0
+offset_left = -320.0
+offset_top = -34.0
+offset_right = 320.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 11
-text = "Arraste armaduras para os slots da esquerda • Slots 1 a 6 são da barra rápida"
+text = "Arraste itens para organizar ou equipar • Slots 1 a 6 aparecem na barra rápida"
 horizontal_alignment = 1
-
-[node name="PainelArmaduras" type="VBoxContainer" parent="JanelaInventario/PainelCentral"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 20.0
-offset_top = -95.0
-offset_right = 110.0
-offset_bottom = 95.0
-grow_vertical = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="TituloArmadura" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "ARMADURA"
-horizontal_alignment = 1
-
-[node name="ContainerArmaduras" type="VBoxContainer" parent="JanelaInventario/PainelCentral/PainelArmaduras"]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="SlotCapacete" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("3_slot_frame")
-stretch_mode = 5
-script = ExtResource("2_slot_ui")
-
-[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotCapacete"]
-modulate = Color(1, 1, 1, 0.45)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("6_sil_cap")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotCapacete"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotCapacete"]
-layout_mode = 0
-
-[node name="SlotPeitoral" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("3_slot_frame")
-stretch_mode = 5
-script = ExtResource("2_slot_ui")
-
-[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotPeitoral"]
-modulate = Color(1, 1, 1, 0.45)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("7_sil_pei")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotPeitoral"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotPeitoral"]
-layout_mode = 0
-
-[node name="SlotCalca" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("3_slot_frame")
-stretch_mode = 5
-script = ExtResource("2_slot_ui")
-
-[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotCalca"]
-modulate = Color(1, 1, 1, 0.45)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("8_sil_cal")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotCalca"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotCalca"]
-layout_mode = 0
-
-[node name="SlotBotas" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras"]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("3_slot_frame")
-stretch_mode = 5
-script = ExtResource("2_slot_ui")
-
-[node name="Silhueta" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotBotas"]
-modulate = Color(1, 1, 1, 0.45)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("9_sil_bot")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="ItemIcon" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotBotas"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="QtdLabel" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras/ContainerArmaduras/SlotBotas"]
-layout_mode = 0
-
-[node name="LabelDefesa" type="Label" parent="JanelaInventario/PainelCentral/PainelArmaduras"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.8, 1, 1)
-theme_override_font_sizes/font_size = 12
-text = "🛡️ Defesa: 0"
-horizontal_alignment = 1
-
-[node name="PreviewPersonagem" type="TextureRect" parent="JanelaInventario/PainelCentral/PainelArmaduras"]
-texture_filter = 1
-custom_minimum_size = Vector2(48, 56)
-layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("14_luan_idle")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="GridSlots" type="GridContainer" parent="JanelaInventario/PainelCentral"]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -470.0
-offset_top = -75.0
-offset_right = -25.0
-offset_bottom = 75.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-columns = 9
 
 [node name="ConteudoCrafting" type="Control" parent="JanelaInventario/PainelCentral"]
 visible = false
@@ -827,26 +1065,54 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 45.0
+offset_left = 16.0
+offset_top = 56.0
+offset_right = -16.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LabelListaTitulo" type="Label" parent="JanelaInventario/PainelCentral/ConteudoCrafting"]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 4.0
-offset_right = 240.0
+[node name="LabelModoCrafting" type="Label" parent="JanelaInventario/PainelCentral/ConteudoCrafting"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 24.0
-theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "🪑 MESA DE TRABALHO CONECTADA — Ferramentas liberadas!"
+horizontal_alignment = 1
+
+[node name="BarraBusca" type="HBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 28.0
+offset_right = 315.0
+offset_bottom = 58.0
+theme_override_constants/separation = 8
+
+[node name="IconeLupa" type="TextureRect" parent="JanelaInventario/PainelCentral/ConteudoCrafting/BarraBusca"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("13_lupa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CampoBusca" type="LineEdit" parent="JanelaInventario/PainelCentral/ConteudoCrafting/BarraBusca"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 12
-text = "RECEITAS DISPONÍVEIS"
+placeholder_text = "Buscar receita ou ferramenta..."
 
 [node name="ScrollReceitas" type="ScrollContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting"]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 26.0
-offset_right = 265.0
-offset_bottom = 270.0
+offset_left = 4.0
+offset_top = 64.0
+offset_right = 315.0
+offset_bottom = 318.0
 
 [node name="ListaReceitas" type="VBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/ScrollReceitas"]
 layout_mode = 2
@@ -855,30 +1121,32 @@ theme_override_constants/separation = 4
 
 [node name="PainelDetalhes" type="Panel" parent="JanelaInventario/PainelCentral/ConteudoCrafting"]
 layout_mode = 0
-offset_left = 280.0
-offset_top = 10.0
-offset_right = 610.0
-offset_bottom = 270.0
+offset_left = 330.0
+offset_top = 28.0
+offset_right = 704.0
+offset_bottom = 318.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_subpainel")
 
 [node name="VBoxDetalhes" type="VBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = 10.0
-offset_right = -12.0
-offset_bottom = -10.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="HBoxTopo" type="HBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="IconeResultado" type="TextureRect" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/HBoxTopo"]
-custom_minimum_size = Vector2(36, 36)
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
@@ -889,72 +1157,176 @@ size_flags_horizontal = 3
 
 [node name="NomeResultado" type="Label" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/HBoxTopo/VBoxTexto"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.24, 0.11, 0.02, 1)
+theme_override_font_sizes/font_size = 15
 text = "Selecione uma receita"
 
 [node name="DescricaoResultado" type="Label" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/HBoxTopo/VBoxTexto"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.28, 0.18, 0.09, 1)
+theme_override_font_sizes/font_size = 11
 text = "Escolha um item ao lado para ver os requisitos"
 autowrap_mode = 3
 
 [node name="Separador1" type="HSeparator" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
 layout_mode = 2
 
-[node name="BarraBusca" type="HBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="IconeLupa" type="TextureRect" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/BarraBusca"]
-custom_minimum_size = Vector2(16, 16)
-layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("13_lupa")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="CampoBusca" type="LineEdit" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/BarraBusca"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
-placeholder_text = "Buscar receita..."
-
 [node name="LabelIngredientes" type="Label" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.24, 0.11, 0.02, 1)
+theme_override_font_sizes/font_size = 12
 text = "Materiais Necessários:"
 
 [node name="ScrollIngredientes" type="ScrollContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
-custom_minimum_size = Vector2(0, 65)
+custom_minimum_size = Vector2(0, 82)
 layout_mode = 2
 size_flags_vertical = 3
 
 [node name="ListaIngredientes" type="VBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/ScrollIngredientes"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 2
+theme_override_constants/separation = 4
 
 [node name="Separador2" type="HSeparator" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
 layout_mode = 2
 
 [node name="HBoxAcoes" type="HBoxContainer" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="BotaoCriar" type="Button" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/HBoxAcoes"]
-custom_minimum_size = Vector2(130, 32)
+custom_minimum_size = Vector2(145, 36)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "🔨 Criar Item"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+icon = ExtResource("12_verif")
+expand_icon = true
+text = "Criar Item"
 
 [node name="LabelStatus" type="Label" parent="JanelaInventario/PainelCentral/ConteudoCrafting/PainelDetalhes/VBoxDetalhes/HBoxAcoes"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
 vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="JanelaPausa" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="JanelaPausa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="PainelPausa" type="Panel" parent="JanelaPausa"]
+custom_minimum_size = Vector2(360, 410)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -205.0
+offset_right = 180.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_madeira")
+
+[node name="BtnFecharPausa" type="TextureButton" parent="JanelaPausa/PainelPausa"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -42.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_fechar")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VBoxPausa" type="VBoxContainer" parent="JanelaPausa/PainelPausa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = -30.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TituloPausa" type="Label" parent="JanelaPausa/PainelPausa/VBoxPausa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.5, 1)
+theme_override_font_sizes/font_size = 20
+text = "JOGO PAUSADO"
+horizontal_alignment = 1
+
+[node name="BtnPausaContinuar" type="TextureButton" parent="JanelaPausa/PainelPausa/VBoxPausa"]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("16_btn_cont")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnPausaSalvar" type="TextureButton" parent="JanelaPausa/PainelPausa/VBoxPausa"]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("17_btn_salvar")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnPausaOpcoes" type="TextureButton" parent="JanelaPausa/PainelPausa/VBoxPausa"]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_btn_opc")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnPausaSair" type="TextureButton" parent="JanelaPausa/PainelPausa/VBoxPausa"]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("19_btn_sair")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LabelStatusPausa" type="Label" parent="JanelaPausa/PainelPausa/VBoxPausa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
 
 [node name="JanelaAtualizacao" type="Control" parent="."]
 visible = false

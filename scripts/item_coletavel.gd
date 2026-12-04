@@ -20,11 +20,19 @@ func _ready() -> void:
 func atualizar_visual() -> void:
 	if InventoryManager and InventoryManager.itens_db.has(item_id):
 		var icone_path = InventoryManager.itens_db[item_id]["icone"]
-		sprite.texture = load(icone_path)
+		var tex = load(icone_path) as Texture2D
+		sprite.texture = tex
+		if tex:
+			var tam = tex.get_size()
+			if tam.x >= 40.0 or tam.y >= 40.0:
+				sprite.scale = Vector2(0.35, 0.35)
+			elif tam.x >= 28.0 or tam.y >= 28.0:
+				sprite.scale = Vector2(0.5, 0.5)
+			else:
+				sprite.scale = Vector2(0.9, 0.9)
 
 func _process(delta: float) -> void:
 	tempo += delta
-	# Efeito de flutuação suave para destacar itens no chão
 	sprite.position.y = y_base + sin(tempo * 4.0) * 2.5
 
 func _on_body_entered(body: Node2D) -> void:

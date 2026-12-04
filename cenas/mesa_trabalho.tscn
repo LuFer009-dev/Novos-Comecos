@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/mesa_trabalho.gd" id="1_mesa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/mesa_trabalho-0001.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mesa"]
+size = Vector2(24, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interacao"]
+radius = 38.0
+
+[node name="MesaTrabalho" type="StaticBody2D" groups=["mesas_trabalho"]]
+y_sort_enabled = true
+script = ExtResource("1_mesa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_mesa")
+
+[node name="AreaClique" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaClique"]
+shape = SubResource("CircleShape2D_interacao")
+
+[node name="LabelDica" type="Label" parent="."]
+visible = false
+z_index = 20
+offset_left = -45.0
+offset_top = -32.0
+offset_right = 45.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(1, 0.92, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "[F] Criar Ferramentas"
+horizontal_alignment = 1
