@@ -1,17 +1,23 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/terra_arada.gd" id="1_terra"]
-[ext_resource type="Texture2D" path="res://assets/sprites/cenario/terra_arada.png" id="2_terra_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Tileset/arado-0001.png" id="2_arado"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seco"]
+atlas = ExtResource("2_arado")
+region = Rect2(16, 0, 48, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
 size = Vector2(28, 28)
 
 [node name="TerraArada" type="Node2D"]
-z_index = -5
+z_index = -7
 script = ExtResource("1_terra")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_terra_tex")
+texture_filter = 1
+scale = Vector2(0.667, 0.667)
+texture = SubResource("AtlasTexture_seco")
 
 [node name="AreaClique" type="Area2D" parent="."]
 

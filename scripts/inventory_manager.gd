@@ -37,6 +37,8 @@ var esta_na_mesa_trabalho: bool = false:
 
 var posicao_salva_jogador: Vector2 = Vector2.ZERO
 var tem_posicao_salva: bool = false
+var arado_salvo: Array = []
+var tem_arado_salvo: bool = false
 
 # Banco de dados de itens
 var itens_db: Dictionary = {
@@ -474,7 +476,7 @@ func inicializar_inventario() -> void:
 	adicionar_item_no_slot(4, "pao", 3)
 	adicionar_item_no_slot(5, "bulling", 1)
 	
-	# 2. Itens iniciais na mochila (6 a 12)
+	# 2. Itens iniciais na mochila (6 a 14)
 	adicionar_item_no_slot(6, "lanca_madeira", 1)
 	adicionar_item_no_slot(7, "capacete_ferro", 1)
 	adicionar_item_no_slot(8, "peitoral_ferro", 1)
@@ -482,6 +484,8 @@ func inicializar_inventario() -> void:
 	adicionar_item_no_slot(10, "botas_ferro", 1)
 	adicionar_item_no_slot(11, "tora_madeira", 4)
 	adicionar_item_no_slot(12, "muda_carvalho", 2)
+	adicionar_item_no_slot(13, "bau_madeira", 1)
+	adicionar_item_no_slot(14, "mesa_trabalho", 1)
 	
 	# 3. Suprimentos iniciais guardados no Baú da Fazenda (31 a 42)
 	adicionar_item_no_slot(BAU_INICIO + 0, "tora_madeira", 6)
@@ -720,6 +724,10 @@ func salvar_estado_jogo(pos_player: Vector2 = Vector2.ZERO) -> bool:
 	dados["slot_ativo"] = slot_ativo
 	dados["player_pos"] = {"x": pos_player.x, "y": pos_player.y}
 	
+	var chao_arado = get_tree().get_first_node_in_group("chao_arado")
+	if chao_arado and chao_arado.has_method("exportar_celulas"):
+		dados["arado"] = chao_arado.exportar_celulas()
+	
 	var file_w = FileAccess.open(SAVE_FILE_PATH, FileAccess.WRITE)
 	if file_w == null:
 		return false
@@ -757,4 +765,8 @@ func carregar_estado_jogo() -> bool:
 			float(dados["player_pos"].get("y", 0.0))
 		)
 		tem_posicao_salva = true
+	
+	if dados.has("arado") and dados["arado"] is Array:
+		arado_salvo = dados["arado"]
+		tem_arado_salvo = true
 	return true
